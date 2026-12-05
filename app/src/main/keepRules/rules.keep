@@ -1,0 +1,24 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+# --- Room Database y clases generadas ---
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep @androidx.room.Entity class * { *; }
+-dontwarn androidx.room.**
+
+# --- Modelos de datos / DTOs (Retrofit / Gson / JSON) ---
+-keep class com.example.prueba_movil.model.** { *; }
+-keep class com.example.prueba_movil.data.** { *; }
+-keepattributes Signature, *Annotation*, EnclosingMethod, InnerClasses
+
+# --- Ignorar referencias faltantes de SLF4J en Android ---
+-dontwarn org.slf4j.**
