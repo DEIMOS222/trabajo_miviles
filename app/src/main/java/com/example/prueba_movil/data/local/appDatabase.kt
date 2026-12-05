@@ -5,7 +5,11 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
+<<<<<<< HEAD
 @Database(entities = [VentaEntity::class], version = 1 + 1, exportSchema = false)
+=======
+@Database(entities = [VentaEntity::class], version = 1, exportSchema = false)
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
 abstract class AppDatabase : RoomDatabase() {
     abstract fun ventaDao(): VentaDao
 

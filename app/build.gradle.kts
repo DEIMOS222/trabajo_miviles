@@ -6,18 +6,29 @@ plugins {
 
 android {
     namespace = "com.example.prueba_movil"
+<<<<<<< HEAD
     compileSdk = 35
+=======
+    compileSdk {
+        version = release(37)
+    }
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
 
     defaultConfig {
         applicationId = "com.example.prueba_movil"
         minSdk = 24
+<<<<<<< HEAD
         targetSdk = 35
+=======
+        targetSdk = 37
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+<<<<<<< HEAD
     // Configuración de firma para el APK release
     signingConfigs {
         create("release") {
@@ -36,10 +47,21 @@ android {
         }
     }
 
+=======
+    buildTypes {
+        release {
+            optimization {
+                enable = true
+                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            }
+        }
+    }
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+<<<<<<< HEAD
 
     buildFeatures {
         compose = true
@@ -52,14 +74,22 @@ android {
             excludes += "/META-INF/LICENSE-notice.md"
         }
     }
+=======
+    buildFeatures {
+        compose = true
+    }
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
 }
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
+<<<<<<< HEAD
 
     // Dependencia explícita del runtime para evitar el error ComposableFunction0
     implementation("androidx.compose.runtime:runtime")
 
+=======
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation("androidx.compose.material:material-icons-core")
@@ -68,6 +98,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+<<<<<<< HEAD
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -75,6 +106,12 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test:core-ktx:1.6.1")
+=======
+    testImplementation(libs.junit)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.espresso.core)
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
@@ -94,6 +131,7 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:$camerax_version")
     implementation("androidx.camera:camera-view:$camerax_version")
 
+<<<<<<< HEAD
     // ML Kit Barcode Scanning
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
 
@@ -118,4 +156,8 @@ dependencies {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+=======
+// ML Kit Barcode Scanning
+    implementation("com.google.mlkit:barcode-scanning:17.3.0")
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
 }

@@ -1,5 +1,6 @@
 package com.example.prueba_movil.data.repository
 
+<<<<<<< HEAD
 import com.example.prueba_movil.data.local.VentaDao
 import com.example.prueba_movil.data.local.VentaEntity
 import com.example.prueba_movil.data.remote.VentaApiService
@@ -63,5 +64,26 @@ class VentaRepository(
         } catch (e: Exception) {
             e.printStackTrace()
         }
+=======
+
+
+import com.example.prueba_movil.data.local.VentaDao
+import com.example.prueba_movil.data.local.VentaEntity
+import kotlinx.coroutines.flow.Flow
+
+class VentaRepository(private val ventaDao: VentaDao) {
+
+    // Obtiene todas las ventas de forma reactiva
+    val todasLasVentas: Flow<List<VentaEntity>> = ventaDao.obtenerTodasLasVentas()
+
+    // Inserta una nueva venta en la base de datos local
+    suspend fun insertar(venta: VentaEntity) {
+        ventaDao.insertarVenta(venta)
+    }
+
+    // Actualiza una venta existente
+    suspend fun actualizar(venta: VentaEntity) {
+        ventaDao.actualizarVenta(venta)
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
     }
 }

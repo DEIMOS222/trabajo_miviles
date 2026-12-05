@@ -16,21 +16,31 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+<<<<<<< HEAD
 import com.example.prueba_movil.ui.login.LoginScreen
 import com.example.prueba_movil.ui.venta.DigitadorScreen
 import com.example.prueba_movil.ui.venta.ListaVentasScreen
 import com.example.prueba_movil.ui.venta.QrScannerScreen
 import com.example.prueba_movil.ui.venta.QrViewModel
 import com.example.prueba_movil.ui.venta.VendedorScreen
+=======
+import com.example.prueba_movil.ui.venta.ListaVentasScreen
+import com.example.prueba_movil.ui.venta.QrScannerScreen
+import com.example.prueba_movil.ui.venta.QrViewModel
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
 import com.example.prueba_movil.ui.venta.VentaFormScreen
 import com.example.prueba_movil.ui.venta.VentaViewModel
 import com.example.prueba_movil.utils.CameraPermissionHelper
 
 sealed class Screen(val route: String) {
+<<<<<<< HEAD
     object Login : Screen("login")
     object VendedorDash : Screen("vendedor_dashboard")
     object SupervisorDash : Screen("supervisor_dashboard")
     object DigitadorDash : Screen("digitador_dashboard")
+=======
+    object Lista : Screen("lista_ventas")
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
     object Formulario : Screen("formulario_venta")
     object QrScanner : Screen("qr_scanner")
 }
@@ -43,6 +53,7 @@ fun AppNavigation(
 ) {
     NavHost(
         navController = navController,
+<<<<<<< HEAD
         startDestination = Screen.Login.route
     ) {
         composable(Screen.Login.route) {
@@ -76,6 +87,17 @@ fun AppNavigation(
             )
         }
 
+=======
+        startDestination = Screen.Lista.route
+    ) {
+        composable(Screen.Lista.route) {
+            val ventas by viewModel.ventas.collectAsState()
+            ListaVentasScreen(
+                ventas = ventas,
+                onAgregarClick = { navController.navigate(Screen.Formulario.route) }
+            )
+        }
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
         composable(Screen.Formulario.route) {
             VentaFormScreen(
                 viewModel = viewModel,
@@ -84,6 +106,7 @@ fun AppNavigation(
                 onEscanearQr = { navController.navigate(Screen.QrScanner.route) }
             )
         }
+<<<<<<< HEAD
 
         composable(Screen.SupervisorDash.route) {
             LaunchedEffect(Unit) { viewModel.sincronizarVentas() }
@@ -121,6 +144,8 @@ fun AppNavigation(
             )
         }
 
+=======
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
         composable(Screen.QrScanner.route) {
             val context = LocalContext.current
             var hasPermission by remember { mutableStateOf(CameraPermissionHelper.hasCameraPermission(context)) }
@@ -134,6 +159,7 @@ fun AppNavigation(
             val qrResult by qrViewModel.qrResult.collectAsState()
             LaunchedEffect(qrResult) {
                 qrResult?.let { qr ->
+<<<<<<< HEAD
                     try {
                         val json = org.json.JSONObject(qr.content)
 
@@ -146,6 +172,9 @@ fun AppNavigation(
                         viewModel.onCodigoAutorizacionChanged(qr.content.uppercase())
                     }
 
+=======
+                    viewModel.onCodigoAutorizacionChanged(qr.content)
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
                     qrViewModel.clearResult()
                     navController.popBackStack()
                 }

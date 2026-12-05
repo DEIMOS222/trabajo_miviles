@@ -1,6 +1,9 @@
 package com.example.prueba_movil.ui.venta
 
+<<<<<<< HEAD
 import android.R
+=======
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -36,10 +39,13 @@ fun VentaFormScreen(
 ) {
     val uiState = viewModel.uiState
 
+<<<<<<< HEAD
     // Variables para controlar el menú desplegable del convenio
     var expanded by remember { mutableStateOf(false) }
     val opcionesConvenio = listOf("SALUD", "AUTOMOTRIZ", "VETERINARIA")
 
+=======
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
     // Recurso Nativo: Selector de imágenes de la galería
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -67,6 +73,7 @@ fun VentaFormScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+<<<<<<< HEAD
 
             // Campo Categoría / Convenio (Menú Desplegable)
             ExposedDropdownMenuBox(
@@ -154,6 +161,29 @@ fun VentaFormScreen(
                     }
                 }
             }
+=======
+            // Campo Tipo de Servicio / Producto
+            OutlinedTextField(
+                value = uiState.tipoServicio,
+                onValueChange = { viewModel.onTipoServicioChanged(it) },
+                label = { Text("Tipo de Servicio / Producto") },
+                leadingIcon = { Icon(Icons.Default.ShoppingCart, contentDescription = null) },
+                isError = uiState.tipoServicioError != null,
+                modifier = Modifier.fillMaxWidth()
+            )
+            uiState.tipoServicioError?.let {
+                Text(text = it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
+
+            // Campo Cliente
+            OutlinedTextField(
+                value = uiState.cliente,
+                onValueChange = { viewModel.onClienteChanged(it) },
+                label = { Text("Nombre del Cliente") },
+                leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                modifier = Modifier.fillMaxWidth()
+            )
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
 
             // Campo Monto
             OutlinedTextField(
@@ -169,6 +199,7 @@ fun VentaFormScreen(
                 Text(text = it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
 
+<<<<<<< HEAD
             //campo pin
             OutlinedTextField(
                 value =  uiState.pin,
@@ -188,6 +219,12 @@ fun VentaFormScreen(
             OutlinedTextField(
                 value = uiState.codigoAutorizacion,
                 onValueChange = { viewModel.onCodigoAutorizacionChanged(it.uppercase()) }, // Fuerza a mayúsculas
+=======
+            // Campo Código de Autorización
+            OutlinedTextField(
+                value = uiState.codigoAutorizacion,
+                onValueChange = { viewModel.onCodigoAutorizacionChanged(it) },
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
                 label = { Text("Código de Autorización") },
                 leadingIcon = { Icon(Icons.Default.Check, contentDescription = null) },
                 isError = uiState.codigoError != null,
@@ -245,7 +282,10 @@ fun VentaFormScreen(
                         Text(if (uiState.respaldoUri == null) "Seleccionar Foto" else "Cambiar Foto")
                     }
                 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
             }
 
             Spacer(modifier = Modifier.height(16.dp))

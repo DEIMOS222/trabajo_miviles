@@ -9,6 +9,7 @@
 # class:
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
+<<<<<<< HEAD
 #}
 # --- Room Database y clases generadas ---
 -keep class * extends androidx.room.RoomDatabase { *; }
@@ -22,3 +23,6 @@
 
 # --- Ignorar referencias faltantes de SLF4J en Android ---
 -dontwarn org.slf4j.**
+=======
+#}
+>>>>>>> 2b6da1fc7c07582cda9fe84a86deba385b970b23
